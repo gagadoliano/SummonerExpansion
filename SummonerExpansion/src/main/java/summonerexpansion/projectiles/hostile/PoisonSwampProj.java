@@ -55,10 +55,6 @@ public class PoisonSwampProj extends Projectile
             {
                 ActiveBuff ab = new ActiveBuff(BuffRegistry.Debuffs.SPIDER_VENOM, mob, 10.0F, this.getOwner());
                 mob.addBuff(ab, true);
-                if (this.modifier != null)
-                {
-                    this.modifier.doHitLogic(mob, object, x, y);
-                }
             }
         }
     }

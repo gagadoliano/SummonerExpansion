@@ -94,10 +94,7 @@ public class IceBlossomProj extends Projectile
                 {
                     --remainingRicochets;
                     IceBlossomProj projectile = new IceBlossomProj(getLevel(), getOwner(), x, y, ricochetTarget.x, ricochetTarget.y, speed, 600, getDamage(), knockback, remainingRicochets);
-                    if (modifier != null)
-                    {
-                        modifier.initChildProjectile(projectile, 1.0F, 1);
-                    }
+                    this.initChildProjectile(projectile, 1.0F, 1);
                     projectile.setTargetPrediction(ricochetTarget);
                     projectile.ignoredTargets.addAll(ignoredTargets);
                     projectile.ignoredTargets.add(mob.getUniqueID());

@@ -80,10 +80,7 @@ public class FiremoneProj extends Projectile
                 {
                     Point2D.Float dir = GameMath.getAngleDir(angle + (float)i * 360.0F / (float)projectiles);
                     FiremoneProj projectile = new FiremoneProj(getLevel(), getOwner(), startX, startY, startX + dir.x * 100.0F, startY + dir.y * 100.0F, speed, 600, getDamage().modFinalMultiplier(0.50F), knockback, childProjs);
-                    if (modifier != null)
-                    {
-                        modifier.initChildProjectile(projectile, 1.0F, projectiles / 2);
-                    }
+                    this.initChildProjectile(projectile, 1.0F, projectiles / 2);
                     projectile.startHitCooldown(mob);
                     getLevel().entityManager.projectiles.add(projectile);
                 }

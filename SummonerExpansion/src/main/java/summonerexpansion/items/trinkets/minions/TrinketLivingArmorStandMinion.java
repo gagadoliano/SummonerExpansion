@@ -48,7 +48,7 @@ public class TrinketLivingArmorStandMinion extends AttackingFollowingMob
     public void init()
     {
         float armorBonus = getAttackOwner().buffManager.getModifier(BuffModifiers.ARMOR_FLAT);
-        ai = new BehaviourTreeAI<>(this, new PlayerFollowerCollisionChaserAI<>(500, summonDamage.modFinalMultiplier(armorBonus / 5f), 10, 1500, 800, 50));
+        ai = new BehaviourTreeAI<>(this, new PlayerFollowerCollisionChaserAI<>(500, summonDamage.add(armorBonus, 0 ,0), 10, 1500, 800, 50));
         hat = GameSeasons.getHat(new GameRandom(getUniqueID()));
     }
 

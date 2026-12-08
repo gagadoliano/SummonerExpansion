@@ -19,7 +19,7 @@ public class TimewornCoinsBuff extends TrinketBuff
 
     public void init(ActiveBuff buff, BuffEventSubscriber buffEventSubscriber)
     {
-        buff.setModifier(BuffModifiers.SPEED, 0.20F);
+        buff.setModifier(BuffModifiers.MAX_HEALTH_FLAT, 15);
     }
 
     public void onWasHit(ActiveBuff buff, MobWasHitEvent event)

@@ -11,11 +11,13 @@ import necesse.entity.mobs.buffs.staticBuffs.armorBuffs.trinketBuffs.SimpleTrink
 import necesse.inventory.item.Item;
 import necesse.inventory.item.trinketItem.ShieldTrinketItem;
 import necesse.inventory.lootTable.presets.TrinketsLootTable;
+import summonerexpansion.buffs.BaseStackingBuff;
 import summonerexpansion.items.trinkets.*;
 import summonerexpansion.items.trinkets.minions.*;
 import summonerexpansion.items.trinkets.trinketsbuffs.*;
 import summonerexpansion.items.trinkets.summonedbuffs.*;
 
+import static necesse.entity.mobs.buffs.BuffModifiers.*;
 import static summonerexpansion.codes.registries.RegistrySummonModifiers.*;
 
 public class RegistryTrinkets
@@ -44,6 +46,11 @@ public class RegistryTrinkets
         public static Buff TRINKETMUMMYSUMMON;
         public static Buff TRINKETMUMMYMAGIC;
         // T4
+
+        // Challenge
+        public static Buff MASKBUFF1;
+        public static Buff MASKBUFF2;
+        public static Buff MASKBUFF3;
 
         public TrinketBuffs() {
         }
@@ -158,6 +165,8 @@ public class RegistryTrinkets
         ItemRegistry.registerItem("spelltablet", new BaseTrinketItem(Item.Rarity.RARE, "spelltabletbuff", 400, TrinketsLootTable.trinkets).addDisables("spellstone", "hysteriatablet", "inducingamulet", "mesmertablet"), 400, true);
         BuffRegistry.registerBuff("spelltabletbuff", new SimpleTrinketBuff(new ModifierValue<>(BuffModifiers.MAX_MANA, 0.50F), new ModifierValue<>(BuffModifiers.MAX_SUMMONS, 2), new ModifierValue<>(BuffModifiers.SUMMON_ATTACK_SPEED, 0.30F), new ModifierValue<>(BuffModifiers.MAGIC_ATTACK_SPEED, 0.30F)));
         //Pirates
+        ItemRegistry.registerItem("passbook", new BaseTrinketItem(Item.Rarity.RARE, "passbookbuff", 400, TrinketsLootTable.trinkets).addDisables("timeworncoins", "demoniccontract"), 400, true);
+        BuffRegistry.registerBuff("passbookbuff", new PassbookBuff());
         //Charred forest
         ItemRegistry.registerItem("dragonicflames", new BaseTrinketItem(Item.Rarity.RARE, "dragonicflamesbuff", 400, TrinketsLootTable.trinkets), 400, true);
         BuffRegistry.registerBuff("dragonicflamesbuff", new DragonicFlamesBuff());
@@ -252,6 +261,14 @@ public class RegistryTrinkets
         ItemRegistry.registerItem("silvergoblet", new BaseTrinketItem(Item.Rarity.RARE, "silvergobletaurabuff", 100, TrinketsLootTable.trinkets), 50, true);
         BuffRegistry.registerBuff("silvergobletaurabuff", new SilverGobletAuraBuff());
         BuffRegistry.registerBuff("silvergobletbuff", new SilverGobletBuff());
+        ItemRegistry.registerItem("protectivemasks", new BaseTrinketItem(Item.Rarity.RARE, "protectivemasksbuff", 100, TrinketsLootTable.trinkets), 50, true);
+        BuffRegistry.registerBuff("protectivemasksbuff", new ProtectiveMasksBuff());
+        MobRegistry.registerMob("mask1minion", TrinketMask1Minion.class, false);
+        MobRegistry.registerMob("mask2minion", TrinketMask2Minion.class, false);
+        MobRegistry.registerMob("mask3minion", TrinketMask3Minion.class, false);
+        BuffRegistry.registerBuff("maskbuff1", TrinketBuffs.MASKBUFF1 = new MaskStackingBuff(100, new ModifierValue<>(COMBAT_HEALTH_REGEN, 0.001f)));
+        BuffRegistry.registerBuff("maskbuff2", TrinketBuffs.MASKBUFF2 = new MaskStackingBuff(100, new ModifierValue<>(ARMOR, 0.001f)));
+        BuffRegistry.registerBuff("maskbuff3", TrinketBuffs.MASKBUFF3 = new MaskStackingBuff(100, new ModifierValue<>(MAX_HEALTH, 0.001f)));
         ItemRegistry.registerItem("jellyfishbowl", new BaseTrinketItem(Item.Rarity.RARE, "jellyfishbowlbuff", 100, TrinketsLootTable.trinkets), 50, true);
         BuffRegistry.registerBuff("jellyfishbowlbuff", new JellyfishBowlBuff());
         MobRegistry.registerMob("jellyfishminion", PetJellyfishMinion.class, false);

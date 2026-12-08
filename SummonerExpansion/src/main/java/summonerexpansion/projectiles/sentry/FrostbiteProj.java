@@ -56,10 +56,6 @@ public class FrostbiteProj extends Projectile
             {
                 ActiveBuff ab = new ActiveBuff(BuffRegistry.FROZEN_MOB, mob, 5F, getOwner());
                 mob.addBuff(ab, true);
-                if (modifier != null)
-                {
-                    modifier.doHitLogic(mob, object, x, y);
-                }
             }
         }
     }

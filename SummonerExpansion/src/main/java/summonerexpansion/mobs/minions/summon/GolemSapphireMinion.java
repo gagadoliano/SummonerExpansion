@@ -80,7 +80,7 @@ public class GolemSapphireMinion extends SummonWalkBase
             targetPoints.y = (float)first.y2;
         }
 
-        return new SapphireGlyphEvent(player, (int)targetPoints.x, (int)targetPoints.y, random, 1);
+        return new SapphireGlyphEvent();
     }
 
     public void spawnDeathParticles(float knockbackX, float knockbackY)

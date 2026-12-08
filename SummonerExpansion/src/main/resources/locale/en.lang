@@ -95,6 +95,11 @@ tanktrainingdummy=Tanky Training Dummy
 // Traps
 glyphtrapheal=Heal Glyph Trap
 
+// Carpets
+carpetgreen=Green Carpet
+carpetspider=Spider Goo Carpet
+carpetchain=Chain Carpet
+
 [item]
 // Minion weapons
 magiccastlecandelabra=Magic Spider Castle Candelabra
@@ -284,6 +289,7 @@ dragonicflames=Dragonic Flames
 fishianeggs=Fishian Eggs
 spelltablet=Spell Tablet
 bonepile=Bone Pile
+passbook=Passbook
 // T4
 balancedsummonerboard=Balanced Summoner Board
 scryingmagicianscard=Scrying Magician's Card
@@ -308,6 +314,7 @@ jonastrophy=Jonas Trophy
 magicteapot=Magic Teapot
 // Challenges
 doomshroomshield=Doom Shroom Shield
+protectivemasks=Protective Masks
 jellyfishbowl=Jellyfish Bowl
 giantpumpkin=Giant Pumpkin
 silvergoblet=Silver Goblet
@@ -378,6 +385,9 @@ titaniumore=Titanium Ore
 titaniumbar=Titanium Bar
 ancientlog=Ancient Log
 purehorror=Pure Horror
+
+// Tools
+ancientwoodstick=Ancient Wood Stick
 
 // Fishing
 ancientwoodfishingrod=Ancient Wood Fishing Rod
@@ -609,7 +619,7 @@ goldencrosstip=20% reduced movement speed penalty while attacking \nEvade an att
 cactusemblemtip=Returns damage to the attacker \nIt's damage multiply with max summons slots
 lightningamulettip=Shoots lightning bursts when attacking foes with summon weapons
 lightningamulettip2=The lightning deals <damage> damage
-timeworncoinstip=Every 5 hits taken drops 5 coins
+timeworncoinstip=Every 5 hits taken drops 5 coins \nIncreases max health by 15
 // T2
 overchargedvstip=Increases max mana by 50 \nConverts damage taken into mana \nReduces damage taken by 10% when mana is full \nIncreases damage taken by 20% during mana exhaustion
 overchargedtitaniumtip=Summons a lightning strike every 10 mana spent \nIncreases max mana by 80 \nConverts damage taken into mana \nReduces damage taken by 20% when mana is full \nIncreases damage taken by 40% during mana exhaustion
@@ -631,6 +641,7 @@ galvanicamulettip2=The lightning deals <damage> damage
 demoniccontracttip=Takes bleeding damage over time \nOn foe kill drops 10 coins around you \nBosses drops 250 coins instead
 shadowhorrorcapetip=Increases movement speed by 20% \nSummons horror bats when taking damage
 jellyessenceeggstip=Summons a jellyfish minion that attack foes \nGrants immunity to blindness \nIncreases life essence gain and duration by 150% \nEach life essence stack increases max resilience \nPassively regen resilience \nBeing hit drains all resilience
+passbooktip=Takes bleeding damage over time \nOn kill and when hit drops 10 coins around you \nBosses drops 250 coins instead \nIncreases max health by 10%
 // T4
 unstablemagicteapottip=Summons a magic tea pot that attack foes \nYou can have 2 extra food buffs \nIncreases potion duration by 150% \nSummon attacks can create up to 3 random explosions and then go on cooldown \nThe explosion range scales with summon target range
 calmminerslanterntip=Summons a Will-o'-Wisp \nIncreases mining and building stats \nMining rocks deals cleave damage to other nearby rocks \nSummon damage is increased by mining damage \nSwing to turn off calming effect
@@ -662,6 +673,7 @@ onionminiontip=Increases speed by 20% \nSummons an onion minion that throws boom
 beetminiontip=Increases mining speed by 20% \nSummons a beet minion that throws beets at foes \nThrown beets have 10% chance to drop on missed hits
 jellyfishminiontip=Grants immunity to blindness \nSummons a jellyfish minion that attack foes
 silvergoblettip=Increases armor by 15% to all nearby allies
+protectivemaskstip=When hit summons a random mask that provide a buff \nIncreases max health by 25
 
 // Potions buff
 minionequinoxtip=Increases summon damage and movement speed during the day \nIncreases armor and max health during the night
@@ -721,6 +733,9 @@ horrorcultmaptip=The cult is found in the deep cave
 honeybeeguardmobtip=A hostile bee that can't be killed
 sandscorpionmobtip=Found in the sand temple
 
+// Tools
+ancientwoodsticktip=It's a pickaxe, axe and shovel
+
 // Fishing
 shadowcreaturetip=Found by fishing in forest deep caves
 waterzombietip=Found by fishing in forest caves
@@ -755,6 +770,7 @@ storedshadowtip=Stored items: <items>
 supportsentrytip=Summons a support sentry
 demonelixirtip=Increases your resilience by 10 permanently \nCan only be used while you have 0 resilience
 swampslimedynamitesticktip=Double range but takes longer to explode
+
 [mob]
 // Mounts
 cavespidersummonmount=Giant Black Cave Spider Form
@@ -850,6 +866,9 @@ spiderswordstack=Increased attack speed
 titaniummagicstack=Mana regen
 titaniumshardsstacksbuff=Mana spent
 sporebagbuff=Spore bag buff
+maskbuff1=Combat health regen
+maskbuff2=Armor
+maskbuff3=Max Health
 
 // Debuffs
 summongenericdotdebuff=2x damage taken from elemental debuffs
@@ -952,6 +971,8 @@ eggplaced=[item=friedegg] Eat a fried egg
 katanastonedestroyed=[item=katanastone] Collect a katana from a stone
 whiteflowerplaced=[item=whiteflowerpatch] Place 10 white flowers
 
+dollmakerkilled=[mob=dollmakermob] Defeat a doll maker
+swampslimecollected=[item=swampslime] Collect 100 swamp slime
 fishiankilled=[mob=fishianhookwarrior] Kill 40 fishians in swamp
 bamboocollected=[item=bamboo] Collect 100 bamboo
 shelldestroyed=[item=seashell] Collect 20 seashells
@@ -998,8 +1019,10 @@ summontablecraft3=Tungsten Summoning Table
 summontablecraft4=Fallen Summoning Table
 
 [incursion]
-horrorspiritrewarddesc=Incursions now have a chance to spawn Horror spirits
 horrorspiritreward=Nightmare Invasion
+horrorspiritrewarddesc=Incursions now have a chance to spawn Horror spirits
+summonerbannerbuff=All Summoner Banners
+summonerbannerbuffdesc=Players in Incursions are now buffed by all 7 modded banners
 
 [biome]
 horrorsmallarena=Shadow Horror Cult Gathering

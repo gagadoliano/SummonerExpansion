@@ -1,25 +1,21 @@
 package summonerexpansion.mobs.minions.magic;
 
 import necesse.engine.gameLoop.tickManager.TickManager;
-import necesse.engine.registries.ProjectileRegistry;
 import necesse.engine.util.GameUtils;
 import necesse.entity.mobs.Mob;
 import necesse.entity.mobs.MobDrawable;
 import necesse.entity.mobs.PlayerMob;
 import necesse.entity.mobs.ai.behaviourTree.BehaviourTreeAI;
 import necesse.entity.mobs.ai.behaviourTree.trees.PlayerFollowerChaserAI;
-import necesse.entity.mobs.ai.behaviourTree.trees.PlayerFollowerCollisionChaserAI;
 import necesse.entity.mobs.buffs.BuffModifiers;
 import necesse.entity.particle.FleshParticle;
 import necesse.entity.particle.Particle;
-import necesse.entity.projectile.Projectile;
 import necesse.gfx.camera.GameCamera;
 import necesse.gfx.drawOptions.texture.TextureDrawOptionsEnd;
 import necesse.gfx.drawables.OrderableDrawables;
 import necesse.level.maps.Level;
 import necesse.level.maps.light.GameLight;
 import summonerexpansion.mobs.minions.base.SentryBase;
-import summonerexpansion.mobs.minions.sentry.CaveglowSentry;
 import summonerexpansion.projectiles.magic.ThornSpikesProj;
 
 import java.awt.*;

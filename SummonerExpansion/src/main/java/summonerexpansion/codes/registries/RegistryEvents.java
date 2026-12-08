@@ -12,6 +12,7 @@ public class RegistryEvents
         RegistryEvents.registerThunder();
         RegistryEvents.registerWeapon();
         RegistryEvents.registerGlyph();
+        RegistryEvents.registerPerkEvent();
     }
 
     public static void registerExplosion()
@@ -48,5 +49,10 @@ public class RegistryEvents
     public static void registerGlyph()
     {
         LevelEventRegistry.registerEvent("healglyphtrapevent", HealGlyphTrapEvent.class);
+    }
+
+    public static void registerPerkEvent()
+    {
+        LevelEventRegistry.registerEvent("summonerbannerbuffevent", SummonerBannerBuffsLevelEvent.class);
     }
 }

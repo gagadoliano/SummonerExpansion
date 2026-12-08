@@ -107,6 +107,9 @@ public class RegistryMinionTextures
     public static GameTexture setTitaniumMeleeMinion_shadow;
 
     // Trinket
+    public static GameTexture trinketmask1Minion;
+    public static GameTexture trinketmask2Minion;
+    public static GameTexture trinketmask3Minion;
     public static GameTexture trinketHorrorBatMinion;
     public static GameTexture petTeaPotMinion;
     public static GameTexture dragonicFlamesMinion2;
@@ -223,12 +226,16 @@ public class RegistryMinionTextures
         setTitaniumMeleeMinion_shadow = GameTexture.fromFile("mobs/minions/armor/settitaniummeleeminion_shadow");
 
         // Trinket
-        livingArmorMinion = GameTexture.fromFile("mobs/minions/trinket/livingarmorstandminion");
-        trinketHorrorBatMinion = GameTexture.fromFile("mobs/minions/trinket/horrorbatminion");
-        petTeaPotMinion = GameTexture.fromFile("mobs/minions/trinket/teapotminion");
+
         dragonicFlamesMinion2 = GameTexture.fromFile("mobs/minions/trinket/dragonicflamesminion2");
         dragonicFlamesMinion3 = GameTexture.fromFile("mobs/minions/trinket/dragonicflamesminion3");
+        livingArmorMinion = GameTexture.fromFile("mobs/minions/trinket/livingarmorstandminion");
+        trinketHorrorBatMinion = GameTexture.fromFile("mobs/minions/trinket/horrorbatminion");
         sporebagMinion = GameTexture.fromFile("mobs/minions/trinket/sporebagminion");
+        petTeaPotMinion = GameTexture.fromFile("mobs/minions/trinket/teapotminion");
+        trinketmask1Minion = GameTexture.fromFile("mobs/minions/trinket/mask1minion");
+        trinketmask2Minion = GameTexture.fromFile("mobs/minions/trinket/mask2minion");
+        trinketmask3Minion = GameTexture.fromFile("mobs/minions/trinket/mask3minion");
 
         // Mount
         cavelingMinecartMount = GameTexture.fromFile("mobs/mount/cavelingminecart");

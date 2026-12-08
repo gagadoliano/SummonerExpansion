@@ -20,7 +20,7 @@ public class RegistrySpawn
                 .add(10, (level, client, spawnTile) -> MobRegistry.getMob("lavacavesharkmob", level));
 
         //Swamp
-        SwampBiome.defaultCaveMobs
+        SwampBiome.caveMobs
                 .add(1, "poisonswampslimemob");
 
         SwampBiome.deepSwampCaveMobs

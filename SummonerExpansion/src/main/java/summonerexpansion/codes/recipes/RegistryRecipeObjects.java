@@ -108,6 +108,36 @@ public class RegistryRecipeObjects
                         new Ingredient("honey", 10),
                 }
         ));
+
+        Recipes.registerModRecipe(new Recipe(
+                "carpetchain",
+                10,
+                RecipeTechRegistry.CARPENTER,
+                new Ingredient[]{
+                        new Ingredient("wool", 1),
+                        new Ingredient("ironbar", 1)
+                }
+        ));
+
+        Recipes.registerModRecipe(new Recipe(
+                "carpetgreen",
+                10,
+                RecipeTechRegistry.CARPENTER,
+                new Ingredient[]{
+                        new Ingredient("wool", 1),
+                        new Ingredient("frogleg", 1)
+                }
+        ));
+
+        Recipes.registerModRecipe(new Recipe(
+                "carpetspider",
+                10,
+                RecipeTechRegistry.CARPENTER,
+                new Ingredient[]{
+                        new Ingredient("wool", 1),
+                        new Ingredient("cavespidergland", 1)
+                }
+        ));
     }
 
     public static void registerTier2()

@@ -1,14 +1,24 @@
 package summonerexpansion.mobs.minions.worm;
 
+import java.awt.Rectangle;
+import java.awt.geom.Point2D;
+import java.util.List;
 import necesse.engine.gameLoop.tickManager.TickManager;
 import necesse.engine.localization.message.GameMessage;
 import necesse.engine.localization.message.LocalMessage;
 import necesse.engine.network.server.ServerClient;
+import necesse.engine.registries.MobRegistry;
 import necesse.engine.util.ComputedObjectValue;
 import necesse.engine.util.GameLinkedList;
 import necesse.engine.util.GameMath;
 import necesse.engine.util.GameRandom;
-import necesse.entity.mobs.*;
+import necesse.entity.mobs.Attacker;
+import necesse.entity.mobs.GameDamage;
+import necesse.entity.mobs.Mob;
+import necesse.entity.mobs.MobDrawable;
+import necesse.entity.mobs.PlayerMob;
+import necesse.entity.mobs.WormMobHead;
+import necesse.entity.mobs.WormMoveLine;
 import necesse.entity.mobs.ai.behaviourTree.BehaviourTreeAI;
 import necesse.entity.mobs.ai.behaviourTree.trees.PlayerCirclingFollowerCollisionChaserAI;
 import necesse.entity.mobs.ai.behaviourTree.util.FlyingAIMover;
@@ -16,14 +26,12 @@ import necesse.entity.mobs.summon.summonFollowingMob.attackingFollowingMob.Attac
 import necesse.entity.particle.FleshParticle;
 import necesse.entity.particle.Particle;
 import necesse.gfx.camera.GameCamera;
+import necesse.gfx.drawOptions.texture.TextureDrawOptions;
 import necesse.gfx.drawables.OrderableDrawables;
 import necesse.gfx.gameTexture.GameSprite;
+import necesse.gfx.gameTexture.GameTexture;
 import necesse.level.maps.Level;
 import necesse.level.maps.light.GameLight;
-
-import java.awt.*;
-import java.awt.geom.Point2D;
-import java.util.List;
 
 import static summonerexpansion.codes.registries.RegistryMinionTextures.sandWormHeadMinion;
 
@@ -85,7 +93,7 @@ public class SandWormHeadMinion extends AttackingFollowingWormMobHead<SandWormBo
         this.getLevel().entityManager.addParticle(new FleshParticle(this.getLevel(), sandWormHeadMinion, 2, GameRandom.globalRandom.nextInt(6), 32, this.x, this.y, 20.0F, knockbackX, knockbackY), Particle.GType.IMPORTANT_COSMETIC);
     }
 
-    protected void addDrawables(List<MobDrawable> list, OrderableDrawables tileList, OrderableDrawables topList, Level level, int x, int y, TickManager tickManager, GameCamera camera, PlayerMob perspective)
+    public void addDrawables(List<MobDrawable> list, OrderableDrawables tileList, OrderableDrawables topList, Level level, int x, int y, TickManager tickManager, GameCamera camera, PlayerMob perspective)
     {
         super.addDrawables(list, tileList, topList, level, x, y, tickManager, camera, perspective);
         if (this.isVisible())
@@ -104,11 +112,14 @@ public class SandWormHeadMinion extends AttackingFollowingWormMobHead<SandWormBo
                 GameLight shoulderLight = level.getLightLevel(GameMath.getTileCoordinate(shoulderPos.x), GameMath.getTileCoordinate(shoulderPos.y));
                 int shoulderDrawX = camera.getDrawX((float)shoulderPos.x) - 32;
                 int shoulderDrawY = camera.getDrawY((float)shoulderPos.y);
-                float shoulderHeight = this.getWaveHeight(((WormMoveLine)((GameLinkedList.Element)shoulderLine.object).object).movedDist + (shoulderLine.get()).floatValue());
+                float shoulderHeight = this.getWaveHeight((WormMoveLine)((GameLinkedList.Element)shoulderLine.object).object, ((WormMoveLine)((GameLinkedList.Element)shoulderLine.object).object).movedDist + shoulderLine.get().floatValue());
                 float shoulderAngle = GameMath.fixAngle((float)GameMath.getAngle(new Point2D.Double((double)this.x - shoulderPos.x, (double)(this.y - this.height) - (shoulderPos.y - (double)shoulderHeight))));
                 shoulderDrawable = WormMobHead.getAngledDrawable(this, new GameSprite(sandWormHeadMinion, 0, 1, 64), null, shoulderLight, (int)shoulderHeight, shoulderAngle, shoulderDrawX, shoulderDrawY, 96, perspective);
             }
-            else {shoulderDrawable = null;}
+            else
+            {
+                shoulderDrawable = null;
+            }
 
             topList.add(new MobDrawable() {
                 public void draw(TickManager tickManager) {
@@ -121,5 +132,14 @@ public class SandWormHeadMinion extends AttackingFollowingWormMobHead<SandWormBo
             });
             this.addShadowDrawables(tileList, level, x, y, light, camera);
         }
+    }
+
+    protected TextureDrawOptions getShadowDrawOptions(Level level, int x, int y, GameLight light, GameCamera camera)
+    {
+        GameTexture shadowTexture = MobRegistry.Textures.sandWorm_shadow;
+        int drawX = camera.getDrawX(x) - shadowTexture.getWidth() / 2;
+        int drawY = camera.getDrawY(y) - shadowTexture.getHeight() / 2;
+        drawY += this.getBobbing(x, y);
+        return shadowTexture.initDraw().light(light).pos(drawX, drawY);
     }
 }

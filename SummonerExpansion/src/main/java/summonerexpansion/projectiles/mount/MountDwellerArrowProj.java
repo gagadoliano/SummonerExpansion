@@ -98,10 +98,7 @@ public class MountDwellerArrowProj extends Projectile
             {
                 Point2D.Float dir = GameMath.getAngleDir(angle + (float)i * 360.0F / (float)projectiles);
                 SwampDwellerStaffPetalProjectile projectile = new SwampDwellerStaffPetalProjectile(getLevel(), getOwner(), startX, startY, startX + dir.x * 100.0F, startY + dir.y * 100.0F, startSpeed, distance * 100, getDamage().modFinalMultiplier(0.66F), knockback);
-                if (modifier != null)
-                {
-                    modifier.initChildProjectile(projectile, 0.5F, projectiles / 2);
-                }
+                this.initChildProjectile(projectile, 0.5F, projectiles / 2);
                 if (mob != null)
                 {
                     projectile.startHitCooldown(mob);

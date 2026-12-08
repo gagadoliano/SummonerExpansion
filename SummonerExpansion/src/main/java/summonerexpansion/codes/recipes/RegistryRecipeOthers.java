@@ -11,6 +11,7 @@ public class RegistryRecipeOthers
 {
     public static void registerRecipes()
     {
+        RegistryRecipeOthers.registerTools();
         RegistryRecipeOthers.registerExplosives();
         RegistryRecipeOthers.registerMaterials();
         RegistryRecipeOthers.registerMaps();
@@ -18,6 +19,19 @@ public class RegistryRecipeOthers
         RegistryRecipeOthers.registerStats();
         RegistryRecipeOthers.registerBanners();
         RegistryRecipeOthers.registerBoss();
+    }
+
+    public static void registerTools()
+    {
+        Recipes.registerModRecipe(new Recipe(
+                "ancientwoodstick",
+                1,
+                RecipeTechRegistry.FALLEN_WORKSTATION,
+                new Ingredient[]{
+                        new Ingredient("ancientlog", 100),
+                        new Ingredient("altardust", 20)
+                }
+        ));
     }
 
     public static void registerExplosives()

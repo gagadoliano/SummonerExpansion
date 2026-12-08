@@ -16,8 +16,10 @@ import necesse.entity.mobs.summon.FollowingWormMobBody;
 import necesse.entity.particle.FleshParticle;
 import necesse.entity.particle.Particle;
 import necesse.gfx.camera.GameCamera;
+import necesse.gfx.drawOptions.texture.TextureDrawOptions;
 import necesse.gfx.drawables.OrderableDrawables;
 import necesse.gfx.gameTexture.GameSprite;
+import necesse.gfx.gameTexture.GameTexture;
 import necesse.level.gameObject.GameObject;
 import necesse.level.maps.Level;
 import necesse.level.maps.light.GameLight;
@@ -61,21 +63,20 @@ public class SandWormBodyMinion extends FollowingWormMobBody<SandWormHeadMinion,
         if (this.isVisible())
         {
             this.particleSpawner.gameTick();
-            while(true)
+            while(this.particleSpawner.shouldTick())
             {
-                while(this.particleSpawner.shouldTick())
+                ComputedValue<GameObject> obj = new ComputedValue<>(() -> this.getLevel().getObject(this.getTileX(), this.getTileY()));
+                if (!(this.height < 20.0F) || !obj.get().isWall && !obj.get().isRock)
                 {
-                    ComputedValue<GameObject> obj = new ComputedValue<>(() ->
-                            this.getLevel().getObject(this.getX() / 32, this.getY() / 32));
-                    if (this.height < 20.0F && (obj.get().isWall || obj.get().isRock))
-                    {
-                        this.getLevel().entityManager.addTopParticle(this.x + GameRandom.globalRandom.floatGaussian() * 10.0F, this.y + GameRandom.globalRandom.floatGaussian() * 7.0F + 5.0F, this.pTypeSwitcher.next()).movesConstant(GameRandom.globalRandom.floatGaussian() * 6.0F, GameRandom.globalRandom.floatGaussian() * 3.0F).smokeColor().heightMoves(10.0F, GameRandom.globalRandom.getFloatBetween(30.0F, 40.0F)).lifeTime(200);
-                    } else if (this.height < 0.0F)
+                    if (this.height < 0.0F)
                     {
                         this.getLevel().entityManager.addParticle(this.x + GameRandom.globalRandom.floatGaussian() * 10.0F, this.y + GameRandom.globalRandom.floatGaussian() * 7.0F + 5.0F, this.pTypeSwitcher.next()).movesConstant(GameRandom.globalRandom.floatGaussian() * 6.0F, GameRandom.globalRandom.floatGaussian() * 3.0F).smokeColor().heightMoves(10.0F, GameRandom.globalRandom.getFloatBetween(30.0F, 40.0F)).lifeTime(200);
                     }
                 }
-                return;
+                else
+                {
+                    this.getLevel().entityManager.addTopParticle(this.x + GameRandom.globalRandom.floatGaussian() * 10.0F, this.y + GameRandom.globalRandom.floatGaussian() * 7.0F + 5.0F, this.pTypeSwitcher.next()).movesConstant(GameRandom.globalRandom.floatGaussian() * 6.0F, GameRandom.globalRandom.floatGaussian() * 3.0F).smokeColor().heightMoves(10.0F, GameRandom.globalRandom.getFloatBetween(30.0F, 40.0F)).lifeTime(200);
+                }
             }
         }
     }
@@ -108,6 +109,15 @@ public class SandWormBodyMinion extends FollowingWormMobBody<SandWormHeadMinion,
             }
             this.addShadowDrawables(tileList, level, x, y, light, camera);
         }
+    }
+
+    protected TextureDrawOptions getShadowDrawOptions(Level level, int x, int y, GameLight light, GameCamera camera)
+    {
+        GameTexture shadowTexture = MobRegistry.Textures.sandWorm_shadow;
+        int drawX = camera.getDrawX(x) - shadowTexture.getWidth() / 2;
+        int drawY = camera.getDrawY(y) - shadowTexture.getHeight() / 2;
+        drawY += this.getBobbing(x, y);
+        return shadowTexture.initDraw().light(light).pos(drawX, drawY);
     }
 
     public Stream<ModifierValue<?>> getDefaultModifiers()

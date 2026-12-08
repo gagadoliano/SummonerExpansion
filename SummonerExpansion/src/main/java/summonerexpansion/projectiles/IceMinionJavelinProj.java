@@ -49,7 +49,7 @@ public class IceMinionJavelinProj extends Projectile
     {
         super.init();
         height = 18.0F;
-        setWidth(4.0F);
+        setWidth(8.0F);
         trailOffset = -50.0F;
         heightBasedOnDistance = true;
     }
@@ -128,17 +128,6 @@ public class IceMinionJavelinProj extends Projectile
                     }
                 }
             }, Particle.GType.IMPORTANT_COSMETIC);
-
-            if (this.isServer())
-            {
-                if (mob != null)
-                {
-                    if (this.modifier != null)
-                    {
-                        this.modifier.doHitLogic(mob, object, x, y);
-                    }
-                }
-            }
         }
     }
 

@@ -32,6 +32,7 @@ public class RegistryItems
         RegistryItems.registerMaterials();
         RegistryItems.registerFoods();
         RegistryItems.registerMaps();
+        RegistryItems.registerTools();
         RegistryItems.registerFishing();
         RegistryItems.registerBanner();
         RegistryItems.registerPermanent();
@@ -93,6 +94,11 @@ public class RegistryItems
                 return tooltips;
             }
         }, 40f, true);
+    }
+
+    public static void registerTools()
+    {
+        ItemRegistry.registerItem("ancientwoodstick", new AncientWoodStick(), 0, true);
     }
 
     public static void registerFishing()

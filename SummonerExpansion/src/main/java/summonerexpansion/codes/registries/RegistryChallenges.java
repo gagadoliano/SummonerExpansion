@@ -18,6 +18,7 @@ public class RegistryChallenges
     public static LootTable SNOW_DEEP_CAVE_REWARD = new LootTable(new LootItem("giantpumpkin"));
     public static LootTable DUNGEON_REWARD = new LootTable(new LootItem("glyphtrapheal"));
     public static LootTable PLAINS_SURFACE_REWARD = new LootTable(new LootItem("silvergoblet"));
+    public static LootTable SWAMP_SURFACE_REWARD = new LootTable(new LootItem("protectivemasks"));
     public static LootTable SWAMP_CAVE_REWARD = new LootTable(new LootItem("doomshroomshield"));
     public static LootTable SWAMP_DEEP_CAVE_REWARD = new LootTable(new LootItem("jellyfishbowl"));
     public static LootTable DESERT_CAVE_REWARD = new LootTable(new LootItem("giantcarrot"));
@@ -69,6 +70,8 @@ public class RegistryChallenges
     public static int EGG_PLACE_ID;
     public static int KATANA_DESTROY_ID;
     public static int WHITEFLOWER_PLACE_ID;
+    public static int DOLLMAKER_KILL_ID;
+    public static int SWAMPSLIME_COLLECT_ID;
     public static int SPORE_KILL_ID;
     public static int MUSHROOM_COLLECT_ID;
     public static int MUD_COLLECT_ID;
@@ -144,6 +147,9 @@ public class RegistryChallenges
         //Plains deep cave
 
         //Swamp
+        DOLLMAKER_KILL_ID = registerChallenge("dollmakerkilled", new MobsKilledJournalChallenge(1, "dollmakermob"));
+        SWAMPSLIME_COLLECT_ID = registerChallenge("swampslimecollected", new PickupItemsJournalChallenge(100, true, "swampslime"));
+        SWAMP_SURFACE_CHALLENGES_ID = registerChallenge("summonswampsurface", (new MultiJournalChallenge(DOLLMAKER_KILL_ID, SWAMPSLIME_COLLECT_ID)).setReward(SWAMP_SURFACE_REWARD));
 
         //Swamp cave
         SPORE_KILL_ID = registerChallenge("sporekilled", new MobsKilledJournalChallenge(8, "swampsporedummy"));

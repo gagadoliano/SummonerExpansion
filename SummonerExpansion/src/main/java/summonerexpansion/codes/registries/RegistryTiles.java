@@ -3,8 +3,10 @@ package summonerexpansion.codes.registries;
 import necesse.engine.modifiers.ModifierValue;
 import necesse.engine.registries.BuffRegistry;
 import necesse.engine.registries.ItemRegistry;
+import necesse.engine.registries.ObjectRegistry;
 import necesse.engine.registries.TileRegistry;
 import necesse.entity.mobs.buffs.staticBuffs.Buff;
+import necesse.level.gameObject.ModularCarpetObject;
 import necesse.level.gameTile.SimpleFloorTile;
 import summonerexpansion.objects.liquids.*;
 import summonerexpansion.objects.nature.*;
@@ -29,7 +31,7 @@ public class RegistryTiles
 
     public static void registerTiles()
     {
-        // Terrain tiles
+        // Terrains
         TileRegistry.registerTile("ancientgrasstile", new AncientGrassTile(), 2, true);
         ItemRegistry.registerItem("ancientgrassseed", new BaseGrassSeedItem("ancientgrasstile"), 2, true);
         TileRegistry.registerTile("beehivefloor", new SimpleFloorTile("beehivefloor", new Color(158, 101, 32)), 0, true);
@@ -50,9 +52,14 @@ public class RegistryTiles
         TileRegistry.registerTile("empoweredtopaz", new BaseBuffTile(false, 0.50f, new Color(212, 149, 73), 32F, "empoweredtopaz", "empoweredtopazbuff", "empoweredtopaztip"), 10, true);
         BuffRegistry.registerBuff("empoweredtopazbuff", new BaseFloorBuff(new ModifierValue<>(MAX_RESILIENCE, 0.10f), new ModifierValue<>(RESILIENCE_REGEN, 0.10f)));
 
-        // Liquid tiles
+        // Liquids
         liquidHoneyID = TileRegistry.registerTile("liquidhoneytile", new LiquidHoneyTile(), 20, true);
         BuffRegistry.registerBuff("liquidhoneybuff", TileBuffs.LIQUIDHONEYSTACKS = new LiquidHoneyBuff());
         ItemRegistry.registerItem("infinitehoneybucket", new InfiniteHoneyBucketItem(), 250.0F, true);
+
+        // Carpets
+        ObjectRegistry.registerObject("carpetgreen", new ModularCarpetObject("carpetgreen", new Color(91, 91, 48)), 25F, true);
+        ObjectRegistry.registerObject("carpetspider", new ModularCarpetObject("carpetspider", new Color(182, 60, 53)), 25F, true);
+        ObjectRegistry.registerObject("carpetchain", new ModularCarpetObject("carpetchain", new Color(103, 103, 103)), 25F, true);
     }
 }

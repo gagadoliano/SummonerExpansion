@@ -280,6 +280,17 @@ public class RegistryRecipeTrinkets
         ));
 
         Recipes.registerModRecipe(new Recipe(
+                "passbook",
+                1,
+                SUMMONTABLECRAFT3,
+                new Ingredient[]{
+                        new Ingredient("demoniccontract", 1),
+                        new Ingredient("timeworncoins", 1),
+                        new Ingredient("divorcepapers", 1)
+                }
+        ));
+
+        Recipes.registerModRecipe(new Recipe(
                 "dragonicflames",
                 1,
                 SUMMONTABLECRAFT3,
